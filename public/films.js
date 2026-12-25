@@ -4,7 +4,7 @@ const filmPlayer=document.querySelector('#filmPlayer');
 const featuredFilmButtons=document.querySelectorAll('[data-featured-film]');
 const featuredFilmIds=new Set();
 let filmIndex=0,filmOpener;
-function durationLabel(seconds){return `${Math.floor(seconds/60)}:${String(Math.round(seconds%60)).padStart(2,'0')}`;}
+function durationLabel(seconds){seconds=Math.round(seconds);return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;}
 function openFilm(index){const film=films[index];if(!film)return;filmIndex=index;document.querySelector('#filmTitle').textContent=film.title;document.querySelector('#filmSubtitle').textContent=film.subtitle;document.querySelector('#filmCount').textContent=`${String(index+1).padStart(2,'0')} / ${films.length}`;filmPlayer.pause();filmPlayer.poster=`assets/films/${film.poster}`;filmPlayer.src=`assets/films/${film.file}`;filmPlayer.style.aspectRatio=`${film.width} / ${film.height}`;if(!filmDialog.open){filmOpener=document.activeElement;filmDialog.showModal();document.body.style.overflow='hidden';}filmDialog.scrollTop=0;filmPlayer.play().catch(()=>{});}
 featuredFilmButtons.forEach(button=>{
   const filmId=Number(button.dataset.featuredFilm);
